@@ -1,0 +1,34 @@
+{
+  "description": "Cove: start or check the server, inject lessons and decisions, recall on failed commands, capture new lessons. Every hook fails open. The guard check (PreToolUse) is added to the user's settings by the session-start hook; /cove:guards turns it on or off.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "command -v cove >/dev/null 2>&1 && cove hook session-start || exit 0", "timeout": 10 }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "command -v cove >/dev/null 2>&1 && cove hook prompt || exit 0", "timeout": 3 }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "command -v cove >/dev/null 2>&1 && cove hook tool-failure || exit 0", "timeout": 3 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "command -v cove >/dev/null 2>&1 && cove hook stop || exit 0", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

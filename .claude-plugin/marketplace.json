@@ -1,0 +1,12 @@
+{
+  "name": "cove",
+  "owner": { "name": "Cove" },
+  "metadata": { "description": "The Cove plugin for Claude Code." },
+  "plugins": [
+    {
+      "name": "cove",
+      "source": "./plugin",
+      "description": "Team learning for Claude Code: recall lessons and decisions before each prompt, capture new lessons after replies."
+    }
+  ]
+}
