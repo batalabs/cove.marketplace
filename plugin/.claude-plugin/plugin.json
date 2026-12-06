@@ -1,6 +1,6 @@
 {
   "name": "cove",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "description": "Team learning for Claude Code: relevant lessons and architecture decisions before each prompt, scrubbed capture of new lessons after replies. Needs the cove binary on PATH.",
   "author": {
     "name": "Cove"
